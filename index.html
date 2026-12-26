@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My jobs — Handshake Student Prototype</title>
+  <meta name="description" content="Interactive prototype reimagining Handshake's student My Jobs tracker with deadline nudges, submission snapshots, response-window context, and a follow-up drawer." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D3FB52'/%3E%3Cpath d='M10.5 6.5h4.1l-2.1 8.1h6.8l2.1-8.1h4.1l-4.6 19h-4.1l1.9-7.8H12l-1.9 7.8H6l4.5-19z' fill='%2314151C'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Scrim -->
+    <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar (Matching Handshake Student App) -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M7.5 3.5L10.9 3.5L9.2 10.6L15.1 10.6L16.8 3.5L20.2 3.5L16.3 20.5L12.9 20.5L14.5 13.7L8.6 13.7L7 20.5L3.6 20.5L7.5 3.5Z" fill="#14151C" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">Handshake</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item" data-view="home" id="nav-home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="nav-item active" data-view="my-jobs" id="nav-jobs" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+          <span>Jobs</span>
+        </button>
+        <div class="nav-sublist" role="group" aria-label="Jobs sections">
+          <button type="button" class="nav-subitem" data-view="search" id="nav-jobs-search">
+            <span>Search</span>
+          </button>
+          <button type="button" class="nav-subitem active" data-view="my-jobs" id="nav-my-jobs">
+            <span>My jobs</span>
+            <span class="nav-badge lime tabular" id="sidebarJobsCount">14</span>
+          </button>
+        </div>
+
+        <button type="button" class="nav-item" data-view="events" id="nav-events">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Events</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="employers" id="nav-employers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg>
+          <span>Employers</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="inbox" id="nav-inbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="m22 7-10 6L2 7"/></svg>
+          <span>Inbox</span>
+          <span class="nav-badge tabular" id="inboxBadge">1</span>
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <button type="button" class="nav-item" data-view="career-center" id="nav-career-center">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Career center</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-chip">
+          <span class="avatar-circle" aria-hidden="true">MC</span>
+          <div class="profile-meta">
+            <div class="profile-name">Maya Chen</div>
+            <div class="profile-school">Pacific State · CS ’27</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Top Utility Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="breadcrumbs" id="breadcrumbs">
+            <span class="crumb-parent">Jobs</span>
+            <span class="crumb-sep" aria-hidden="true">/</span>
+            <span class="crumb-current">My jobs</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="demo-menu-wrap">
+            <button type="button" class="demo-trigger" id="demoMenuBtn" aria-haspopup="menu" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Demo view</span>
+            </button>
+            <div class="demo-popover" id="demoPopover" role="menu" hidden>
+              <div class="demo-popover-label">Preview UI states</div>
+              <button type="button" class="demo-option active" data-state="normal" role="menuitem">
+                <span>Normal tracker</span><span>✓</span>
+              </button>
+              <button type="button" class="demo-option" data-state="loading" role="menuitem">
+                <span>Loading skeleton</span><span></span>
+              </button>
+              <button type="button" class="demo-option" data-state="empty" role="menuitem">
+                <span>Empty state</span><span></span>
+              </button>
+              <button type="button" class="demo-option" data-state="error" role="menuitem">
+                <span>Error state</span><span></span>
+              </button>
+              <div class="demo-divider"></div>
+              <button type="button" class="demo-option danger" id="resetDataBtn" role="menuitem">
+                <span>Reset sample data</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="icon-btn" id="notifBellBtn" aria-label="View notifications in Inbox">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="bellDot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="page-content" id="mainContent">
+        <!-- MY JOBS VIEW (Primary Focus) -->
+        <section id="viewMyJobs" aria-labelledby="pageTitle">
+          <div class="page-header">
+            <div>
+              <div class="page-title-row">
+                <h1 class="page-title" id="pageTitle">My jobs</h1>
+                <span class="total-count tabular" id="totalCountPill">14 total</span>
+                <span class="proto-pill" role="note" aria-label="Prototype disclaimer">
+                  <span class="proto-pill-dot" aria-hidden="true"></span>
+                  <span>Prototype with made-up data</span>
+                </span>
+              </div>
+              <p class="page-subtitle">See closing deadlines, submitted resumes, response windows, and follow-ups without leaving your tracker.</p>
+            </div>
+
+            <div class="header-actions">
+              <button type="button" class="btn btn-secondary" id="exportCsvBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+                <span>Export CSV</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="addExternalBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add external job</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact Action Strip -->
+          <div class="attention-strip" id="attentionStrip" aria-label="Items needing attention"></div>
+
+          <!-- Handshake Stage Tabs -->
+          <div class="tabs-bar" id="stageTabs" role="tablist" aria-label="Application stages"></div>
+
+          <!-- Search & Quick Filter Chips -->
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" class="search-input" id="searchInput" placeholder="Search company, role, location, or note" aria-label="Search tracked jobs" />
+              <span class="kbd-hint" aria-hidden="true">/</span>
+            </div>
+
+            <div class="filter-chips" id="filterChips" role="group" aria-label="Quick filters">
+              <button type="button" class="chip-btn" data-chip="closing">Closing soon</button>
+              <button type="button" class="chip-btn" data-chip="followup">Follow-up due</button>
+              <button type="button" class="chip-btn" data-chip="external">External ATS</button>
+              <button type="button" class="chip-btn" data-chip="direct">Handshake Direct</button>
+              <button type="button" class="chip-btn" data-chip="notes">Has notes</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Tracker Region (Normal / Loading / Empty / Error) -->
+          <div id="trackerRegion"></div>
+        </section>
+
+        <!-- INBOX VIEW (Connected to simulated follow-ups sent from drawer) -->
+        <section id="viewInbox" hidden aria-labelledby="inboxTitle">
+          <div class="page-header">
+            <div>
+              <div class="page-title-row">
+                <h1 class="page-title" id="inboxTitle">Inbox</h1>
+                <span class="total-count tabular" id="inboxTotalPill">3 messages</span>
+              </div>
+              <p class="page-subtitle">Follow-ups drafted inside the My jobs drawer are logged here as simulated messages.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-secondary" data-view="my-jobs">← Back to My jobs</button>
+            </div>
+          </div>
+          <div class="inbox-list" id="inboxList"></div>
+        </section>
+
+        <!-- LIGHTWEIGHT CONTEXTUAL VIEW FOR OTHER LEFT-NAV ITEMS -->
+        <section id="viewStub" hidden aria-labelledby="stubTitle">
+          <div class="state-panel">
+            <div class="state-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+            </div>
+            <h1 class="state-title" id="stubTitle">Out of prototype scope</h1>
+            <p class="state-desc" id="stubDesc">This prototype focuses on a single student workflow: the enhanced <strong>My jobs</strong> tracker and follow-up drawer.</p>
+            <div class="state-actions">
+              <button type="button" class="btn btn-primary" data-view="my-jobs">Return to My jobs</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <button type="button" class="mbn-item" data-view="home">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mbn-item active" data-view="my-jobs">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      <span>My jobs</span>
+    </button>
+    <button type="button" class="mbn-item" data-view="events">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Events</span>
+    </button>
+    <button type="button" class="mbn-item" data-view="inbox">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="m22 7-10 6L2 7"/></svg>
+      <span>Inbox</span>
+    </button>
+  </nav>
+
+  <!-- Slide-over Application Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="detailDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerRoleTitle" aria-hidden="true">
+    <div class="drawer-topbar">
+      <div class="drawer-nav-group">
+        <button type="button" class="icon-btn" id="drawerPrevBtn" aria-label="Previous application" title="Previous (↑)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="drawerNextBtn" aria-label="Next application" title="Next (↓)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <span class="drawer-pos-label tabular" id="drawerPosLabel"></span>
+      </div>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Close detail drawer" title="Close (Esc)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Add External Job Modal -->
+  <div class="modal-backdrop" id="addModalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="addModalTitle">Add external job to My jobs</h2>
+        <button type="button" class="icon-btn" id="addModalCloseBtn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="addJobForm">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="newCompany">Company *</label>
+              <input id="newCompany" name="company" type="text" required placeholder="e.g., Airbnb" />
+            </div>
+            <div class="field">
+              <label for="newRole">Role *</label>
+              <input id="newRole" name="role" type="text" required placeholder="e.g., SWE Intern" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="newLocation">Location *</label>
+              <input id="newLocation" name="location" type="text" required placeholder="e.g., Remote (US)" />
+            </div>
+            <div class="field">
+              <label for="newChannel">Application source</label>
+              <select id="newChannel" name="channel">
+                <option value="Workday External">Workday External</option>
+                <option value="Greenhouse ATS">Greenhouse ATS</option>
+                <option value="Lever External">Lever External</option>
+                <option value="Company Site">Company Site</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="newStatus">Stage</label>
+              <select id="newStatus" name="status">
+                <option value="Applied">Applied</option>
+                <option value="Saved">Saved</option>
+                <option value="Interviewing">Interviewing</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newDate">Applied / deadline date</label>
+              <input id="newDate" name="date" type="date" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="newResume">Resume version used</label>
+            <select id="newResume" name="resume"></select>
+          </div>
+          <div class="field">
+            <label for="newNotes">Private notes</label>
+            <textarea id="newNotes" name="notes" placeholder="Referral contact, portal link, or reminder for later..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="addModalCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to tracker</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
